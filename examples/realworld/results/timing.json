@@ -1,0 +1,88 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "date": "2026-12-24",
+  "repeats": 5,
+  "targets": [
+    {
+      "name": "cachetools",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "plain_seconds_median": 1.74,
+      "detector_seconds_median": 1.93,
+      "plain_seconds_all": [
+        1.49,
+        1.74,
+        1.64,
+        2.06,
+        1.84
+      ],
+      "detector_seconds_all": [
+        1.74,
+        2.22,
+        1.63,
+        2.01,
+        1.93
+      ]
+    },
+    {
+      "name": "stdlib test_threading primitives",
+      "command": "python -m unittest test.test_threading.LockTests test.test_threading.PyRLockTests test.test_threading.CRLockTests test.test_threading.EventTests test.test_threading.ConditionAsRLockTests test.test_threading.ConditionTests test.test_threading.SemaphoreTests test.test_threading.BoundedSemaphoreTests test.test_threading.BarrierTests test.test_threading.TimerTests test.test_threading.ThreadingExceptionTests test.test_threading.ExceptHookTests test.test_threading.AtexitTests",
+      "plain_seconds_median": 11.26,
+      "detector_seconds_median": 11.47,
+      "plain_seconds_all": [
+        11.26,
+        11.6,
+        11.36,
+        11.16,
+        11.09
+      ],
+      "detector_seconds_all": [
+        11.41,
+        11.82,
+        11.56,
+        11.18,
+        11.47
+      ]
+    },
+    {
+      "name": "prometheus_client",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "plain_seconds_median": 8.81,
+      "detector_seconds_median": 8.68,
+      "plain_seconds_all": [
+        8.91,
+        8.81,
+        8.67,
+        9.35,
+        7.74
+      ],
+      "detector_seconds_all": [
+        9.61,
+        8.68,
+        9.34,
+        8.4,
+        8.26
+      ]
+    },
+    {
+      "name": "stdlib test_queue",
+      "command": "python -m unittest test.test_queue",
+      "plain_seconds_median": 7.96,
+      "detector_seconds_median": 8.27,
+      "plain_seconds_all": [
+        7.96,
+        7.98,
+        7.94,
+        7.92,
+        8.07
+      ],
+      "detector_seconds_all": [
+        8.51,
+        8.27,
+        8.19,
+        8.25,
+        8.38
+      ]
+    }
+  ]
+}

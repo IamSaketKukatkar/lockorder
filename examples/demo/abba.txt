@@ -1,0 +1,35 @@
+lockorder: 4 locks created in 3 lock classes, 2 order edges, 0 same-class nestings, 3 threads
+Findings: 1 error, 0 warning, 0 note
+
+1. [ERROR] Potential deadlock: lock-order inversion between 2 lock classes
+   id 1881215a7b002aec  kind potential-deadlock
+   Different threads took these locks in conflicting orders, and no common
+   outer lock protects them. If the threads interleave at the wrong moment,
+   each ends up holding one lock and waiting for the next, forever. Cycle:
+   patterns/d_abba.py:5 in <module> (Lock) -> patterns/d_abba.py:6 in <module>
+   (Lock) -> patterns/d_abba.py:5 in <module> (Lock)
+   step 1: thread 'Thread-1 (forward)' took
+           patterns/d_abba.py:6 in <module> (Lock)
+           while holding patterns/d_abba.py:5 in <module> (Lock)
+             at patterns/d_abba.py:13 in forward
+                with b:
+             at python3.12/threading.py:1012 in run
+                self._target(*self._args, **self._kwargs)
+             at python3.12/threading.py:1075 in _bootstrap_inner
+                self.run()
+             at python3.12/threading.py:1032 in _bootstrap
+                self._bootstrap_inner()
+   step 2: thread 'Thread-2 (backward)' took
+           patterns/d_abba.py:5 in <module> (Lock)
+           while holding patterns/d_abba.py:6 in <module> (Lock)
+             at patterns/d_abba.py:20 in backward
+                with a:
+             at python3.12/threading.py:1012 in run
+                self._target(*self._args, **self._kwargs)
+             at python3.12/threading.py:1075 in _bootstrap_inner
+                self.run()
+             at python3.12/threading.py:1032 in _bootstrap
+                self._bootstrap_inner()
+
+FAILED: 1 finding(s) at severity 'warning' or above.
+finished without deadlocking this time

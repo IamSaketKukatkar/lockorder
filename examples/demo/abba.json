@@ -1,0 +1,216 @@
+{
+  "tool": "lockorder",
+  "version": "0.1.0",
+  "schema": 1,
+  "static": false,
+  "generated": "2026-12-24T13:57:55Z",
+  "python": "3.12.16",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "command": [
+    "run",
+    "--json",
+    "examples/demo/abba.json",
+    "--sarif",
+    "examples/demo/abba.sarif",
+    "--html",
+    "examples/demo/abba.html",
+    "examples/patterns/d_abba.py"
+  ],
+  "watchdog": null,
+  "stats": {
+    "mode": "lock-class",
+    "locks_created": 4,
+    "lock_classes": 3,
+    "edges": 2,
+    "same_class_edges": 0,
+    "threads_seen": 3,
+    "untracked_locks": 0,
+    "lock_handoffs": 0,
+    "abandoned_while_held": 0,
+    "dropped_contexts": 0,
+    "dropped_same_class_edges": 0,
+    "graph_is_acyclic": false,
+    "cycles": 1,
+    "cycle_search_truncated": false
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "name": "patterns/d_abba.py:5 in <module> (Lock)",
+      "kind": "Lock",
+      "file": "examples/patterns/d_abba.py",
+      "line": 5,
+      "func": "<module>",
+      "instances": 1
+    },
+    {
+      "id": 2,
+      "name": "patterns/d_abba.py:6 in <module> (Lock)",
+      "kind": "Lock",
+      "file": "examples/patterns/d_abba.py",
+      "line": 6,
+      "func": "<module>",
+      "instances": 1
+    },
+    {
+      "id": 3,
+      "name": "python3.12/threading.py:589 in __init__ (Lock)",
+      "kind": "Lock",
+      "file": "<python>/lib/python3.12/threading.py",
+      "line": 589,
+      "func": "__init__",
+      "instances": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 2,
+      "threads": [
+        "Thread-1 (forward)"
+      ],
+      "locksets": 1,
+      "first_thread": "Thread-1 (forward)",
+      "first_stack": [
+        [
+          "examples/patterns/d_abba.py",
+          13,
+          "forward"
+        ],
+        [
+          "<python>/lib/python3.12/threading.py",
+          1012,
+          "run"
+        ],
+        [
+          "<python>/lib/python3.12/threading.py",
+          1075,
+          "_bootstrap_inner"
+        ],
+        [
+          "<python>/lib/python3.12/threading.py",
+          1032,
+          "_bootstrap"
+        ]
+      ]
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "threads": [
+        "Thread-2 (backward)"
+      ],
+      "locksets": 1,
+      "first_thread": "Thread-2 (backward)",
+      "first_stack": [
+        [
+          "examples/patterns/d_abba.py",
+          20,
+          "backward"
+        ],
+        [
+          "<python>/lib/python3.12/threading.py",
+          1012,
+          "run"
+        ],
+        [
+          "<python>/lib/python3.12/threading.py",
+          1075,
+          "_bootstrap_inner"
+        ],
+        [
+          "<python>/lib/python3.12/threading.py",
+          1032,
+          "_bootstrap"
+        ]
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "kind": "potential-deadlock",
+      "severity": "error",
+      "title": "Potential deadlock: lock-order inversion between 2 lock classes",
+      "detail": "Different threads took these locks in conflicting orders, and no common outer lock protects them. If the threads interleave at the wrong moment, each ends up holding one lock and waiting for the next, forever. Cycle: patterns/d_abba.py:5 in <module> (Lock) -> patterns/d_abba.py:6 in <module> (Lock) -> patterns/d_abba.py:5 in <module> (Lock)",
+      "locks": [
+        "patterns/d_abba.py:5 in <module> (Lock)",
+        "patterns/d_abba.py:6 in <module> (Lock)"
+      ],
+      "lock_ids": [
+        1,
+        2
+      ],
+      "edges": [
+        {
+          "from": "patterns/d_abba.py:5 in <module> (Lock)",
+          "to": "patterns/d_abba.py:6 in <module> (Lock)",
+          "thread": "Thread-1 (forward)",
+          "all_threads": [
+            "Thread-1 (forward)"
+          ],
+          "holding": [
+            "patterns/d_abba.py:5 in <module> (Lock)"
+          ],
+          "stack": [
+            [
+              "examples/patterns/d_abba.py",
+              13,
+              "forward"
+            ],
+            [
+              "<python>/lib/python3.12/threading.py",
+              1012,
+              "run"
+            ],
+            [
+              "<python>/lib/python3.12/threading.py",
+              1075,
+              "_bootstrap_inner"
+            ],
+            [
+              "<python>/lib/python3.12/threading.py",
+              1032,
+              "_bootstrap"
+            ]
+          ]
+        },
+        {
+          "from": "patterns/d_abba.py:6 in <module> (Lock)",
+          "to": "patterns/d_abba.py:5 in <module> (Lock)",
+          "thread": "Thread-2 (backward)",
+          "all_threads": [
+            "Thread-2 (backward)"
+          ],
+          "holding": [
+            "patterns/d_abba.py:6 in <module> (Lock)"
+          ],
+          "stack": [
+            [
+              "examples/patterns/d_abba.py",
+              20,
+              "backward"
+            ],
+            [
+              "<python>/lib/python3.12/threading.py",
+              1012,
+              "run"
+            ],
+            [
+              "<python>/lib/python3.12/threading.py",
+              1075,
+              "_bootstrap_inner"
+            ],
+            [
+              "<python>/lib/python3.12/threading.py",
+              1032,
+              "_bootstrap"
+            ]
+          ]
+        }
+      ],
+      "gates": [],
+      "fingerprint": "1881215a7b002aec",
+      "tests": []
+    }
+  ]
+}

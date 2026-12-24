@@ -1,0 +1,96 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "micro": [
+    {
+      "case": "Lock: with lock",
+      "plain_ns": 92.7,
+      "lockorder_ns": 292.8,
+      "added_ns": 200.1,
+      "ratio": 3.2
+    },
+    {
+      "case": "Lock: acquire() + release()",
+      "plain_ns": 45.8,
+      "lockorder_ns": 227.6,
+      "added_ns": 181.8,
+      "ratio": 5.0
+    },
+    {
+      "case": "RLock: with lock",
+      "plain_ns": 94.5,
+      "lockorder_ns": 353.5,
+      "added_ns": 259.0,
+      "ratio": 3.7
+    },
+    {
+      "case": "two Locks nested (order already known)",
+      "plain_ns": 201.9,
+      "lockorder_ns": 785.8,
+      "added_ns": 583.8,
+      "ratio": 3.9
+    },
+    {
+      "case": "create a Lock",
+      "plain_ns": 76.3,
+      "lockorder_ns": 843.0,
+      "added_ns": 766.7,
+      "ratio": 11.1
+    }
+  ],
+  "workloads": [
+    {
+      "workload": "queue: 4 producers, 4 consumers, 100k items",
+      "repeats": 9,
+      "plain_s": 0.123,
+      "plain_min_max": [
+        0.116,
+        0.156
+      ],
+      "lockorder_s": 0.195,
+      "lockorder_min_max": [
+        0.189,
+        0.228
+      ],
+      "slowdown": 1.59,
+      "locks_created": 9,
+      "edges": 0
+    },
+    {
+      "workload": "thread pool: 8 workers, 20k tiny tasks",
+      "repeats": 9,
+      "plain_s": 0.137,
+      "plain_min_max": [
+        0.128,
+        0.163
+      ],
+      "lockorder_s": 0.227,
+      "lockorder_min_max": [
+        0.22,
+        0.246
+      ],
+      "slowdown": 1.65,
+      "locks_created": 20013,
+      "edges": 3
+    },
+    {
+      "workload": "logging: 8 threads, 80k records",
+      "repeats": 9,
+      "plain_s": 0.927,
+      "plain_min_max": [
+        0.643,
+        1.238
+      ],
+      "lockorder_s": 0.988,
+      "lockorder_min_max": [
+        0.786,
+        1.219
+      ],
+      "slowdown": 1.07,
+      "locks_created": 11,
+      "edges": 0
+    }
+  ],
+  "date": "2026-12-24",
+  "machine": "Apple M5, 10 cores, 16 GB; other jobs were running"
+}

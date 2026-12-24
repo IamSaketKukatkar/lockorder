@@ -1,0 +1,65 @@
+lockorder: 952 locks created in 13 lock classes, 8 order edges, 1 same-class nestings, 12 threads
+Findings: 0 error, 0 warning, 2 note
+
+1. [NOTE] Cycle guarded by a gate lock (2 lock classes)
+   id ffeb4cfc218becd5  kind gated-cycle
+   The orders conflict, but every conflicting acquisition was made while
+   holding a common outer lock, so the threads cannot interleave here. Not a
+   deadlock as long as that gate lock is always taken first. Cycle:
+   rich/layout.py:165 in __init__ (RLock) -> rich/console.py:708 in __init__
+   (RLock) -> rich/layout.py:165 in __init__ (RLock)
+   gate lock: rich/layout.py:165 in __init__ (RLock)
+   step 1: thread 'MainThread' took
+           rich/console.py:708 in __init__ (RLock)
+           while holding rich/layout.py:165 in __init__ (RLock)
+             at rich/console.py:1363 in render_lines
+                with self._lock:
+             at rich/layout.py:379 in render
+                lines = render_lines(
+             at rich/layout.py:391 in __rich_console__
+                render_map = self.render(console, options.update_dimensions(width, height))
+             at rich/console.py:1333 in render
+                for render_output in iter_render:
+             at rich/console.py:1725 in print
+                extend(render(renderable, render_options))
+             at tests/test_layout.py:61 in test_render
+                console.print(layout, height=10)
+   step 2: thread 'MainThread' took
+           rich/layout.py:165 in __init__ (RLock)
+           while holding rich/console.py:708 in __init__ (RLock); rich/layout.py:165 in __init__ (RLock)
+             at rich/layout.py:388 in __rich_console__
+                with self._lock:
+             at rich/console.py:1333 in render
+                for render_output in iter_render:
+             at rich/segment.py:320 in split_and_crop_lines
+                for segment in segments:
+             at rich/console.py:1373 in render_lines
+                lines = list(
+             at rich/layout.py:329 in refresh_screen
+                lines = console.render_lines(
+             at tests/test_layout.py:95 in test_refresh_screen
+                layout.refresh_screen(console, "foo")
+
+2. [NOTE] Two locks of the same class nested (rich/layout.py:165 in __init__ (RLock))
+   id e3d4dc9fb09e393b  kind same-class-nesting
+   1 ordered pair(s) of instances were nested and every pair was consistent
+   with one order in this run. This is only safe if the code always orders the
+   two instances the same way (for example by id). If the test never tried the
+   opposite direction, an inversion could still be hiding here.
+   step 1: thread 'MainThread' took
+           rich/layout.py:165 in __init__ (RLock) instance #421
+           while holding lock #420; lock #423
+             at rich/layout.py:388 in __rich_console__
+                with self._lock:
+             at rich/console.py:1333 in render
+                for render_output in iter_render:
+             at rich/segment.py:320 in split_and_crop_lines
+                for segment in segments:
+             at rich/console.py:1373 in render_lines
+                lines = list(
+             at rich/layout.py:329 in refresh_screen
+                lines = console.render_lines(
+             at tests/test_layout.py:95 in test_refresh_screen
+                layout.refresh_screen(console, "foo")
+
+OK: --fail-on never, findings are reported but do not fail the run.

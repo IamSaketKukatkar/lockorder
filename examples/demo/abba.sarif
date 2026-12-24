@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "lockorder",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/IamSaketKukatkar/lockorder",
+          "rules": [
+            {
+              "id": "potential-deadlock",
+              "name": "PotentialDeadlock",
+              "shortDescription": {
+                "text": "Lock-order inversion"
+              },
+              "fullDescription": {
+                "text": "Threads took the same locks in conflicting orders with no common outer lock."
+              },
+              "helpUri": "https://github.com/IamSaketKukatkar/lockorder"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "potential-deadlock",
+          "level": "error",
+          "message": {
+            "text": "Potential deadlock: lock-order inversion between 2 lock classes. Different threads took these locks in conflicting orders, and no common outer lock protects them. If the threads interleave at the wrong moment, each ends up holding one lock and waiting for the next, forever. Cycle: patterns/d_abba.py:5 in <module> (Lock) -> patterns/d_abba.py:6 in <module> (Lock) -> patterns/d_abba.py:5 in <module> (Lock)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/patterns/d_abba.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "lockorder/v1": "1881215a7b002aec"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "id": "Thread-1 (forward)",
+                  "message": {
+                    "text": "took patterns/d_abba.py:6 in <module> (Lock) while holding patterns/d_abba.py:5 in <module> (Lock)"
+                  },
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "examples/patterns/d_abba.py"
+                          },
+                          "region": {
+                            "startLine": 13
+                          }
+                        },
+                        "message": {
+                          "text": "in forward"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://<python>/lib/python3.12/threading.py"
+                          },
+                          "region": {
+                            "startLine": 1012
+                          }
+                        },
+                        "message": {
+                          "text": "in run"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://<python>/lib/python3.12/threading.py"
+                          },
+                          "region": {
+                            "startLine": 1075
+                          }
+                        },
+                        "message": {
+                          "text": "in _bootstrap_inner"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://<python>/lib/python3.12/threading.py"
+                          },
+                          "region": {
+                            "startLine": 1032
+                          }
+                        },
+                        "message": {
+                          "text": "in _bootstrap"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "Thread-2 (backward)",
+                  "message": {
+                    "text": "took patterns/d_abba.py:5 in <module> (Lock) while holding patterns/d_abba.py:6 in <module> (Lock)"
+                  },
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "examples/patterns/d_abba.py"
+                          },
+                          "region": {
+                            "startLine": 20
+                          }
+                        },
+                        "message": {
+                          "text": "in backward"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://<python>/lib/python3.12/threading.py"
+                          },
+                          "region": {
+                            "startLine": 1012
+                          }
+                        },
+                        "message": {
+                          "text": "in run"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://<python>/lib/python3.12/threading.py"
+                          },
+                          "region": {
+                            "startLine": 1075
+                          }
+                        },
+                        "message": {
+                          "text": "in _bootstrap_inner"
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file://<python>/lib/python3.12/threading.py"
+                          },
+                          "region": {
+                            "startLine": 1032
+                          }
+                        },
+                        "message": {
+                          "text": "in _bootstrap"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

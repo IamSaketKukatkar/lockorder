@@ -1,0 +1,704 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "repeats": 1,
+  "targets": [
+    {
+      "name": "stdlib test_queue",
+      "command": "python -m unittest test.test_queue",
+      "plain": {
+        "exit": 0,
+        "seconds": 8.15,
+        "summary": "Ran 54 tests in 8.008s | OK"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 8.4,
+        "summary": "Ran 54 tests in 8.119s | OK"
+      },
+      "plain_seconds_median": 8.15,
+      "detector_seconds_median": 8.4,
+      "plain_seconds_all": [
+        8.15
+      ],
+      "detector_seconds_all": [
+        8.4
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 838,
+        "lock_classes": 5,
+        "edges": 0,
+        "same_class_edges": 0,
+        "threads_seen": 693,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_logging",
+      "command": "python -m unittest test.test_logging",
+      "plain": {
+        "exit": 0,
+        "seconds": 28.57,
+        "summary": "Ran 260 tests in 28.104s | OK (skipped=3)"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 29.3,
+        "summary": "Ran 260 tests in 28.687s | OK (skipped=3)"
+      },
+      "plain_seconds_median": 28.57,
+      "detector_seconds_median": 29.3,
+      "plain_seconds_all": [
+        28.57
+      ],
+      "detector_seconds_all": [
+        29.3
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 909,
+        "lock_classes": 13,
+        "edges": 8,
+        "same_class_edges": 4,
+        "threads_seen": 182,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": false,
+        "cycles": 1,
+        "cycle_search_truncated": false
+      },
+      "findings": [
+        {
+          "kind": "potential-deadlock",
+          "severity": "error",
+          "locks": [
+            "logging/__init__.py:962 in createLock (RLock)",
+            "logging/__init__.py:232 in <module> (RLock)"
+          ],
+          "id": "08b816f68132bd9c"
+        },
+        {
+          "kind": "same-class-nesting",
+          "severity": "note",
+          "locks": [
+            "logging/__init__.py:962 in createLock (RLock)"
+          ],
+          "id": "bce9fcea8e522081"
+        }
+      ],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_socketserver",
+      "command": "python -m unittest test.test_socketserver",
+      "plain": {
+        "exit": 0,
+        "seconds": 0.83,
+        "summary": "Ran 27 tests in 0.681s | OK"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 1.06,
+        "summary": "Ran 27 tests in 0.800s | OK"
+      },
+      "plain_seconds_median": 0.83,
+      "detector_seconds_median": 1.06,
+      "plain_seconds_all": [
+        0.83
+      ],
+      "detector_seconds_all": [
+        1.06
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 1129,
+        "lock_classes": 2,
+        "edges": 0,
+        "same_class_edges": 0,
+        "threads_seen": 58,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_concurrent_futures",
+      "command": "python -m unittest test.test_concurrent_futures",
+      "plain": {
+        "exit": 1,
+        "seconds": 120.26,
+        "summary": "Ran 255 tests in 120.000s | FAILED (failures=6, skipped=9)"
+      },
+      "detector": {
+        "exit": 1,
+        "seconds": 121.28,
+        "summary": "Ran 255 tests in 120.729s | FAILED (failures=6, skipped=9)"
+      },
+      "plain_seconds_median": 120.26,
+      "detector_seconds_median": 121.28,
+      "plain_seconds_all": [
+        120.26
+      ],
+      "detector_seconds_all": [
+        121.28
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 60528,
+        "lock_classes": 24,
+        "edges": 22,
+        "same_class_edges": 5296,
+        "threads_seen": 502,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [
+        {
+          "kind": "same-class-nesting",
+          "severity": "note",
+          "locks": [
+            "futures/_base.py:330 in __init__ (RLock)"
+          ],
+          "id": "bea795d971589cb8"
+        }
+      ],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_sqlite3",
+      "command": "python -m unittest test.test_sqlite3",
+      "plain": {
+        "exit": 1,
+        "seconds": 1.04,
+        "summary": "Ran 107 tests in 0.029s | FAILED (errors=6, skipped=2)"
+      },
+      "detector": {
+        "exit": 1,
+        "seconds": 1.16,
+        "summary": "Ran 107 tests in 0.021s | FAILED (errors=6, skipped=2)"
+      },
+      "plain_seconds_median": 1.04,
+      "detector_seconds_median": 1.16,
+      "plain_seconds_all": [
+        1.04
+      ],
+      "detector_seconds_all": [
+        1.16
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 6,
+        "lock_classes": 6,
+        "edges": 0,
+        "same_class_edges": 0,
+        "threads_seen": 1,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_threading primitives",
+      "command": "python -m unittest test.test_threading.LockTests test.test_threading.PyRLockTests test.test_threading.CRLockTests test.test_threading.EventTests test.test_threading.ConditionAsRLockTests test.test_threading.ConditionTests test.test_threading.SemaphoreTests test.test_threading.BoundedSemaphoreTests test.test_threading.BarrierTests test.test_threading.TimerTests test.test_threading.ThreadingExceptionTests test.test_threading.ExceptHookTests test.test_threading.AtexitTests",
+      "plain": {
+        "exit": 0,
+        "seconds": 11.41,
+        "summary": "Ran 145 tests in 10.978s | OK (skipped=1)"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 11.79,
+        "summary": "Ran 145 tests in 11.259s | OK (skipped=1)"
+      },
+      "plain_seconds_median": 11.41,
+      "detector_seconds_median": 11.79,
+      "plain_seconds_all": [
+        11.41
+      ],
+      "detector_seconds_all": [
+        11.79
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 223,
+        "lock_classes": 55,
+        "edges": 5,
+        "same_class_edges": 0,
+        "threads_seen": 300,
+        "untracked_locks": 0,
+        "lock_handoffs": 1,
+        "abandoned_while_held": 7,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_sched",
+      "command": "python -m unittest test.test_sched",
+      "plain": {
+        "exit": 0,
+        "seconds": 0.76,
+        "summary": "Ran 11 tests in 0.549s | OK"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 1.05,
+        "summary": "Ran 11 tests in 0.621s | OK"
+      },
+      "plain_seconds_median": 0.76,
+      "detector_seconds_median": 1.05,
+      "plain_seconds_all": [
+        0.76
+      ],
+      "detector_seconds_all": [
+        1.05
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 18,
+        "lock_classes": 5,
+        "edges": 1,
+        "same_class_edges": 0,
+        "threads_seen": 3,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_httpservers",
+      "command": "python -m unittest test.test_httpservers",
+      "plain": {
+        "exit": 0,
+        "seconds": 11.33,
+        "summary": "Ran 78 tests in 10.911s | OK (skipped=1)"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 11.58,
+        "summary": "Ran 78 tests in 11.088s | OK (skipped=1)"
+      },
+      "plain_seconds_median": 11.33,
+      "detector_seconds_median": 11.58,
+      "plain_seconds_all": [
+        11.33
+      ],
+      "detector_seconds_all": [
+        11.58
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 159,
+        "lock_classes": 7,
+        "edges": 0,
+        "same_class_edges": 0,
+        "threads_seen": 52,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_urllib2_localnet",
+      "command": "python -m unittest test.test_urllib2_localnet",
+      "plain": {
+        "exit": 0,
+        "seconds": 2.55,
+        "summary": "Ran 23 tests in 2.199s | OK"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 2.79,
+        "summary": "Ran 23 tests in 2.259s | OK"
+      },
+      "plain_seconds_median": 2.55,
+      "detector_seconds_median": 2.79,
+      "plain_seconds_all": [
+        2.55
+      ],
+      "detector_seconds_all": [
+        2.79
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 73,
+        "lock_classes": 2,
+        "edges": 0,
+        "same_class_edges": 0,
+        "threads_seen": 25,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "stdlib test_xmlrpc",
+      "command": "python -m unittest test.test_xmlrpc",
+      "plain": {
+        "exit": 0,
+        "seconds": 28.22,
+        "summary": "Ran 93 tests in 27.678s | OK"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 28.22,
+        "summary": "Ran 93 tests in 27.602s | OK"
+      },
+      "plain_seconds_median": 28.22,
+      "detector_seconds_median": 28.22,
+      "plain_seconds_all": [
+        28.22
+      ],
+      "detector_seconds_all": [
+        28.22
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 138,
+        "lock_classes": 7,
+        "edges": 0,
+        "same_class_edges": 0,
+        "threads_seen": 45,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "cachetools",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "plain": {
+        "exit": 0,
+        "seconds": 3.58,
+        "summary": "500 passed, 158 subtests passed in 2.64s"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 4.29,
+        "summary": "500 passed, 158 subtests passed in 3.09s"
+      },
+      "plain_seconds_median": 3.58,
+      "detector_seconds_median": 4.29,
+      "plain_seconds_all": [
+        3.58
+      ],
+      "detector_seconds_all": [
+        4.29
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 205,
+        "lock_classes": 20,
+        "edges": 4,
+        "same_class_edges": 0,
+        "threads_seen": 69,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "prometheus_client",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "plain": {
+        "exit": 0,
+        "seconds": 11.78,
+        "summary": "539 passed, 17 skipped, 43 subtests passed in 10.61s"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 12.06,
+        "summary": "539 passed, 17 skipped, 43 subtests passed in 10.66s"
+      },
+      "plain_seconds_median": 11.78,
+      "detector_seconds_median": 12.06,
+      "plain_seconds_all": [
+        11.78
+      ],
+      "detector_seconds_all": [
+        12.06
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 1836,
+        "lock_classes": 18,
+        "edges": 7,
+        "same_class_edges": 0,
+        "threads_seen": 94,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "waitress",
+      "command": "python -m pytest -q -p no:cacheprovider -o addopts= tests",
+      "plain": {
+        "exit": 0,
+        "seconds": 19.74,
+        "summary": "819 passed, 10 skipped, 2 warnings, 45 subtests passed in 18.57s"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 19.42,
+        "summary": "819 passed, 10 skipped, 149 warnings, 45 subtests passed in 18.11s"
+      },
+      "plain_seconds_median": 19.74,
+      "detector_seconds_median": 19.42,
+      "plain_seconds_all": [
+        19.74
+      ],
+      "detector_seconds_all": [
+        19.42
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 505,
+        "lock_classes": 11,
+        "edges": 2,
+        "same_class_edges": 0,
+        "threads_seen": 39,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "tqdm",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "plain": {
+        "exit": 1,
+        "seconds": 80.89,
+        "summary": "============= 1 failed, 192 passed, 8 skipped in 79.54s (0:01:19) =============="
+      },
+      "detector": {
+        "exit": 1,
+        "seconds": 79.83,
+        "summary": "============= 1 failed, 192 passed, 8 skipped in 78.62s (0:01:18) =============="
+      },
+      "plain_seconds_median": 80.89,
+      "detector_seconds_median": 79.83,
+      "plain_seconds_all": [
+        80.89
+      ],
+      "detector_seconds_all": [
+        79.83
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 305,
+        "lock_classes": 24,
+        "edges": 19,
+        "same_class_edges": 0,
+        "threads_seen": 50,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": false,
+        "cycles": 1,
+        "cycle_search_truncated": false
+      },
+      "findings": [
+        {
+          "kind": "single-thread-cycle",
+          "severity": "warning",
+          "locks": [
+            "logging/__init__.py:962 in createLock (RLock)",
+            "tqdm/std.py:70 in TRLock (RLock)"
+          ],
+          "id": "cc3fd81ddb40e317"
+        }
+      ],
+      "watchdog": null
+    },
+    {
+      "name": "diskcache",
+      "command": "python -m pytest -q -p no:cacheprovider -o addopts= --ignore=tests/test_djangocache.py --ignore=tests/test_doctest.py tests",
+      "plain": {
+        "exit": 0,
+        "seconds": 31.23,
+        "summary": "179 passed in 30.44s"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 25.96,
+        "summary": "179 passed in 25.24s"
+      },
+      "plain_seconds_median": 31.23,
+      "detector_seconds_median": 25.96,
+      "plain_seconds_all": [
+        31.23
+      ],
+      "detector_seconds_all": [
+        25.96
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 82,
+        "lock_classes": 7,
+        "edges": 1,
+        "same_class_edges": 0,
+        "threads_seen": 69,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": true,
+        "cycles": 0,
+        "cycle_search_truncated": false
+      },
+      "findings": [],
+      "watchdog": null
+    },
+    {
+      "name": "rich",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
+      "plain": {
+        "exit": 0,
+        "seconds": 11.27,
+        "summary": "956 passed, 25 skipped in 9.99s"
+      },
+      "detector": {
+        "exit": 0,
+        "seconds": 11.24,
+        "summary": "956 passed, 25 skipped in 9.76s"
+      },
+      "plain_seconds_median": 11.27,
+      "detector_seconds_median": 11.24,
+      "plain_seconds_all": [
+        11.27
+      ],
+      "detector_seconds_all": [
+        11.24
+      ],
+      "stats": {
+        "mode": "lock-class",
+        "locks_created": 952,
+        "lock_classes": 13,
+        "edges": 8,
+        "same_class_edges": 1,
+        "threads_seen": 12,
+        "untracked_locks": 0,
+        "lock_handoffs": 0,
+        "abandoned_while_held": 0,
+        "dropped_contexts": 0,
+        "dropped_same_class_edges": 0,
+        "graph_is_acyclic": false,
+        "cycles": 1,
+        "cycle_search_truncated": false
+      },
+      "findings": [
+        {
+          "kind": "gated-cycle",
+          "severity": "note",
+          "locks": [
+            "rich/layout.py:165 in __init__ (RLock)",
+            "rich/console.py:708 in __init__ (RLock)"
+          ],
+          "id": "ffeb4cfc218becd5"
+        },
+        {
+          "kind": "same-class-nesting",
+          "severity": "note",
+          "locks": [
+            "rich/layout.py:165 in __init__ (RLock)"
+          ],
+          "id": "e3d4dc9fb09e393b"
+        }
+      ],
+      "watchdog": null
+    }
+  ],
+  "date": "2026-12-24",
+  "machine": "Apple M5, 10 cores, 16 GB"
+}

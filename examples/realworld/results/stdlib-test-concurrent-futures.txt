@@ -1,0 +1,26 @@
+lockorder: 60528 locks created in 24 lock classes, 22 order edges, 5296 same-class nestings, 502 threads
+Findings: 0 error, 0 warning, 1 note
+
+1. [NOTE] Two locks of the same class nested (futures/_base.py:330 in __init__ (RLock))
+   id bea795d971589cb8  kind same-class-nesting
+   5296 ordered pair(s) of instances were nested and every pair was consistent
+   with one order in this run. This is only safe if the code always orders the
+   two instances the same way (for example by id). If the test never tried the
+   opposite direction, an inversion could still be hiding here.
+   step 1: thread 'MainThread' took
+           futures/_base.py:330 in __init__ (RLock) instance #5
+           while holding lock #4
+             at futures/_base.py:149 in __enter__
+                future._condition.acquire()
+             at futures/_base.py:222 in as_completed
+                with _AcquireFutures(fs):
+             at test_concurrent_futures/test_as_completed.py:105 in test_correct_timeout_exception_msg
+                list(futures.as_completed(futures_list, timeout=0))
+             at unittest/case.py:589 in _callTestMethod
+                if method() is not None:
+             at unittest/case.py:634 in run
+                self._callTestMethod(testMethod)
+             at unittest/case.py:690 in __call__
+                return self.run(*args, **kwds)
+
+OK: --fail-on never, findings are reported but do not fail the run.

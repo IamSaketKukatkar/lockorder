@@ -1,0 +1,26 @@
+{
+  "targets": [
+    {"name": "stdlib test_queue", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_queue"]},
+    {"name": "stdlib test_logging", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_logging"]},
+    {"name": "stdlib test_socketserver", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_socketserver"]},
+    {"name": "stdlib test_concurrent_futures", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_concurrent_futures"]},
+    {"name": "stdlib test_sqlite3", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_sqlite3"]},
+    {"name": "stdlib test_threading primitives", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": [
+      "test.test_threading.LockTests", "test.test_threading.PyRLockTests", "test.test_threading.CRLockTests",
+      "test.test_threading.EventTests", "test.test_threading.ConditionAsRLockTests",
+      "test.test_threading.ConditionTests", "test.test_threading.SemaphoreTests",
+      "test.test_threading.BoundedSemaphoreTests", "test.test_threading.BarrierTests",
+      "test.test_threading.TimerTests", "test.test_threading.ThreadingExceptionTests",
+      "test.test_threading.ExceptHookTests", "test.test_threading.AtexitTests"]},
+    {"name": "stdlib test_sched", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_sched"]},
+    {"name": "stdlib test_httpservers", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_httpservers"]},
+    {"name": "stdlib test_urllib2_localnet", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_urllib2_localnet"]},
+    {"name": "stdlib test_xmlrpc", "env": {"PYTHONPATH": "testpkg"}, "module": "unittest", "args": ["test.test_xmlrpc"]},
+    {"name": "cachetools", "cwd": "pkgs/cachetools", "module": "pytest", "args": ["-q", "-p", "no:cacheprovider", "tests"]},
+    {"name": "prometheus_client", "cwd": "pkgs/client_python", "module": "pytest", "args": ["-q", "-p", "no:cacheprovider", "tests"]},
+    {"name": "waitress", "cwd": "pkgs/waitress", "module": "pytest", "args": ["-q", "-p", "no:cacheprovider", "-o", "addopts=", "tests"]},
+    {"name": "tqdm", "cwd": "pkgs/tqdm", "module": "pytest", "args": ["-q", "-p", "no:cacheprovider", "tests"]},
+    {"name": "diskcache", "cwd": "pkgs/python-diskcache", "module": "pytest", "args": ["-q", "-p", "no:cacheprovider", "-o", "addopts=", "--ignore=tests/test_djangocache.py", "--ignore=tests/test_doctest.py", "tests"]},
+    {"name": "rich", "cwd": "pkgs/rich", "module": "pytest", "args": ["-q", "-p", "no:cacheprovider", "tests"]}
+  ]
+}

@@ -1,0 +1,42 @@
+lockorder: 305 locks created in 24 lock classes, 19 order edges, 0 same-class nestings, 50 threads
+Findings: 0 error, 1 warning, 0 note
+
+1. [WARNING] Lock-order inversion seen on too few threads (2 lock classes)
+   id cc3fd81ddb40e317  kind single-thread-cycle
+   The orders conflict, but in this run the conflicting acquisitions were not
+   made by enough different threads to deadlock. It becomes a real deadlock as
+   soon as different threads run these code paths at the same time. Cycle:
+   logging/__init__.py:962 in createLock (RLock) -> tqdm/std.py:70 in TRLock
+   (RLock) -> logging/__init__.py:962 in createLock (RLock)
+   step 1: thread 'MainThread' took
+           tqdm/std.py:70 in TRLock (RLock)
+           while holding logging/__init__.py:962 in createLock (RLock)
+             at tqdm/std.py:103 in acquire
+                lock.acquire(*a, **k)
+             at tqdm/std.py:743 in external_write_mode
+                cls.get_lock().acquire()
+             at python3.12/contextlib.py:137 in __enter__
+                return next(self.gen)
+             at tqdm/std.py:724 in write
+                with cls.external_write_mode(file=file, nolock=nolock):
+             at contrib/logging.py:20 in emit
+                self.tqdm_class.write(msg, file=self.stream)
+             at logging/__init__.py:1028 in handle
+                self.emit(record)
+   step 2: thread 'MainThread' took
+           logging/__init__.py:962 in createLock (RLock)
+           while holding tqdm/std.py:70 in TRLock (RLock)
+             at logging/__init__.py:973 in acquire
+                self.lock.acquire()
+             at logging/__init__.py:1237 in close
+                self.acquire()
+             at _pytest/logging.py:907 in pytest_unconfigure
+                self.log_file_handler.close()
+             at pluggy/_execution.py:147 in _multicall
+                res = hook_impl.function(*args)
+             at pluggy/_manager.py:183 in _hookexec
+                return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+             at pluggy/_caller.py:197 in __call__
+                return self._hookexec(
+
+OK: --fail-on never, findings are reported but do not fail the run.
