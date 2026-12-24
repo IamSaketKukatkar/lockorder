@@ -1,0 +1,20 @@
+{
+  "comment": "Ground truth for the pattern suite. expect: 'flag' = has a real potential deadlock, 'clean' = cannot deadlock.",
+  "patterns": [
+    {"file": "d_abba.py", "expect": "flag", "name": "AB/BA"},
+    {"file": "d_three_cycle.py", "expect": "flag", "name": "three-lock cycle"},
+    {"file": "d_philosophers.py", "expect": "flag", "name": "dining philosophers"},
+    {"file": "d_transfer.py", "expect": "flag", "name": "transfer between two accounts"},
+    {"file": "d_rlock_abba.py", "expect": "flag", "name": "AB/BA with RLocks"},
+    {"file": "d_semaphore_mutex.py", "expect": "flag", "name": "binary semaphores as mutexes"},
+    {"file": "d_condition_lockout.py", "expect": "flag", "name": "Condition misuse (nested monitor)"},
+    {"file": "s_consistent_order.py", "expect": "clean", "name": "consistent order"},
+    {"file": "s_gate_lock.py", "expect": "clean", "name": "gate lock"},
+    {"file": "s_trylock_backoff.py", "expect": "clean", "name": "trylock with backoff"},
+    {"file": "s_timeout_backoff.py", "expect": "clean", "name": "timeout with retry"},
+    {"file": "s_reentrant.py", "expect": "clean", "name": "re-entrant RLock"},
+    {"file": "s_ordered_transfer.py", "expect": "clean", "name": "transfer with ordered locks"},
+    {"file": "s_condition_queue.py", "expect": "clean", "name": "Condition/Queue/Event producer-consumer"},
+    {"file": "s_handoff_lock.py", "expect": "clean", "name": "lock released by another thread"}
+  ]
+}
