@@ -284,6 +284,12 @@ def test_lockorder_does_not_import_threaded_stdlib_before_install():
         "print(bad)\n"
     )
     r = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True, timeout=60, check=False
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=60,
+        check=False,
     )
     assert r.stdout.strip() == "[]", r.stdout + r.stderr

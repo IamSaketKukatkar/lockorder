@@ -165,7 +165,11 @@ def make_primitives(det: Detector) -> SimpleNamespace:
             return self._lk.locked()
 
         def _at_fork_reinit(self) -> None:
-            self._lk._at_fork_reinit()
+            reinit = getattr(self._lk, "_at_fork_reinit", None)
+            if reinit is not None:
+                reinit()
+            else:  # Windows has no fork, so its locks lack this method
+                self._lk = _alloc()
             self._owner = None
 
         # Condition uses these three if the lock has them.
@@ -341,7 +345,11 @@ def make_primitives(det: Detector) -> SimpleNamespace:
             st.held.append(self)
 
         def _at_fork_reinit(self) -> None:
-            self._lk._at_fork_reinit()
+            reinit = getattr(self._lk, "_at_fork_reinit", None)
+            if reinit is not None:
+                reinit()
+            else:  # Windows has no fork, so its locks lack this method
+                self._lk = _RealRLock()
             self._owner = None
             self._count = 0
 
